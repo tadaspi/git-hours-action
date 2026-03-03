@@ -1,0 +1,34 @@
+name: 'Git Hours Calculator'
+description: 'Calculate billable hours from git commit history. Perfect for freelancers tracking time.'
+author: 'tadaspi'
+branding:
+  icon: 'clock'
+  color: 'green'
+inputs:
+  since:
+    description: 'Start date (YYYY-MM-DD) or relative (7 days ago)'
+    required: false
+    default: '7 days ago'
+  until:
+    description: 'End date (YYYY-MM-DD) or relative (now)'
+    required: false
+    default: 'now'
+  hourly-rate:
+    description: 'Your hourly rate in USD (optional, for earnings estimate)'
+    required: false
+  max-session-gap:
+    description: 'Max hours between commits to count as same session'
+    required: false
+    default: '2'
+outputs:
+  total-hours:
+    description: 'Total billable hours calculated'
+  total-commits:
+    description: 'Number of commits analyzed'
+  estimated-earnings:
+    description: 'Estimated earnings (if hourly-rate provided)'
+  sessions:
+    description: 'Number of work sessions detected'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
